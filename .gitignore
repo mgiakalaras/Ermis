@@ -1,0 +1,17 @@
+bin/
+obj/
+dist/
+v*-build/
+*-build/
+Old Archive/
+Data/
+*.vault
+*.xlsx
+*.csv
+*.pdf
+*.zip
+*.log
+build-log.txt
+publish-log.txt
+.vs/
+*.user

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Ermis</AssemblyName>
+    <RootNamespace>KtelStudentCards</RootNamespace>
+    <Version>2.3.0-rc2</Version>
+    <Product>Ερμής — Μαθητικά Δελτία</Product>
+    <AssemblyTitle>Ερμής — Μαθητικά Δελτία</AssemblyTitle>
+    <Company>Nyx Systems</Company>
+    <Authors>Μάριος Γιακαλάρας</Authors>
+    <Copyright>© 2026 Μάριος Γιακαλάρας · MIT</Copyright>
+    <ApplicationIcon>Resources\ermis.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <!-- Portable build: dotnet publish -c Release -r win-x64 -p:Portable=true -->
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Portable)' == 'true'">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\card-template-preview.png" LogicalName="card-template.png" />
+    <EmbeddedResource Include="Resources\ermis-icon.png" LogicalName="app-icon.png" />
+    <EmbeddedResource Include="Resources\ermis.ico" LogicalName="app.ico" />
+    <EmbeddedResource Include="Resources\ermis-wordmark-light.png" LogicalName="wordmark-light.png" />
+    <EmbeddedResource Include="Resources\ermis-wordmark-dark.png" LogicalName="wordmark-dark.png" />
+    <EmbeddedResource Include="CHANGELOG.md" LogicalName="CHANGELOG.md" />
+    <None Remove="Old Archive\**" />
+    <None Remove="*.zip;dist\**;v*-build\**" />
+  </ItemGroup>
+</Project>
