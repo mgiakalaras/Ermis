@@ -1,0 +1,54 @@
+name: Release (portable)
+
+# Builds the portable Ermis.exe on Windows and publishes a GitHub Release with the zip.
+# Run it from the Actions tab ("Run workflow"); the version comes from StudentCards.csproj.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml', 'StudentCards.csproj']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Read version
+        id: ver
+        shell: pwsh
+        run: |
+          [xml]$p = Get-Content StudentCards.csproj
+          $v = ($p.Project.PropertyGroup | Where-Object { $_.Version } | Select-Object -First 1).Version
+          "version=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Publish portable
+        shell: pwsh
+        run: |
+          $out = "dist/Ermis-${{ steps.ver.outputs.version }}-portable"
+          dotnet publish StudentCards.csproj -c Release -r win-x64 -p:Portable=true -o $out
+          Copy-Item README.md, CHANGELOG.md, MANUAL.md $out
+          Compress-Archive -Path "$out/*" -DestinationPath "dist/Ermis-${{ steps.ver.outputs.version }}-portable.zip"
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: Ερμής ${{ steps.ver.outputs.version }}
+          prerelease: ${{ contains(steps.ver.outputs.version, '-') }}
+          body: |
+            ## Ερμής — Μαθητικά Δελτία ${{ steps.ver.outputs.version }}
+
+            Κατεβάστε το **Ermis-${{ steps.ver.outputs.version }}-portable.zip** (παρακάτω, στα *Assets*) → δεξί κλικ → «Εξαγωγή όλων…» → διπλό κλικ στο **Ermis.exe**.
+
+            📖 Οδηγός χρήσης: [MANUAL.md](https://github.com/${{ github.repository }}/blob/main/MANUAL.md) · Αλλαγές: [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md)
+
+            > Αν τα Windows γράψουν «Τα Windows προστάτευσαν τον υπολογιστή σας»: Περισσότερες πληροφορίες → Εκτέλεση οπωσδήποτε.
+          files: dist/Ermis-${{ steps.ver.outputs.version }}-portable.zip
