@@ -2,7 +2,7 @@
 
 <p align="center"><img src="Resources/ermis-wordmark-light.png" alt="Ερμής — Μαθητικά δελτία ΚΤΕΛ" width="460"></p>
 
-**⬇ Κατέβασμα:** [τελευταία έκδοση (Releases)](https://github.com/mgiakalaras/Ermis/releases/latest) — αρχείο `Ermis-…-portable.zip`
+**⬇ Κατέβασμα (2.3.0 RC2):** [Ermis-2.3.0-rc2-portable.zip](https://github.com/mgiakalaras/Ermis/raw/main/download/Ermis-2.3.0-rc2-portable.zip) → δεξί κλικ «Εξαγωγή όλων…» → `Ermis.exe`
 **📖 Οδηγός χρήσης βήμα-βήμα:** [MANUAL.md](MANUAL.md)
 
 Portable εφαρμογή Windows για την εκτύπωση των στοιχείων μαθητών πάνω στις κενές κάρτες ΚΤΕΛ (Ειδικό Μαθητικό Δελτίο). Η εφαρμογή τυπώνει μόνο τα κείμενα· η κάρτα μπαίνει στον εκτυπωτή. Λειτουργεί χωρίς διαδίκτυο και τα δεδομένα είναι κρυπτογραφημένα με κωδικό.
